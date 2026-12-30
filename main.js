@@ -8,6 +8,7 @@ const utils = require('@iobroker/adapter-core'); // Get common adapter utils
 const adapter = new utils.Adapter('mihome-plug');
 const dgram   = require('node:dgram');
 const MiHome  = require('./lib/mihomepacket');
+const { registerUsedResource } = require('./lib/usedResources');
 
 const server  = dgram.createSocket('udp4');
 
@@ -239,6 +240,7 @@ function main() {
     server.on('listening', () => {
         const address = server.address();
         adapter.log.debug('server started on ' + address.address + ':' + address.port);
+        registerUsedResource(adapter, 'udpPort', { port: adapter.config.ownPort }).catch(() => {});
     });
 
     try {
