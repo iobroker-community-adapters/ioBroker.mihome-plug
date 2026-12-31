@@ -104,10 +104,6 @@
     ],
     "extIcon": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.mihome-plug/master/admin/mihome-plug.png",
     "type": "hardware",
-    "config": {
-      "minWidth": 800,
-      "width ": 1224
-    },
     "dependencies": [
       {
         "js-controller": ">=6.0.11"
